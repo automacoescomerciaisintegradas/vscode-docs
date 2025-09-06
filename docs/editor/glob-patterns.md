@@ -1,38 +1,38 @@
 ---
 ContentId: c2d81f09-3c24-4659-8aa0-9ca24ef4950d
-DateApproved: 08/07/2025
-MetaDescription: Visual Studio Code glob patterns reference
+Data de aprovação: 07/08/2025
+MetaDescription: Referência de padrões glob do Visual Studio Code
 ---
-# Glob Patterns Reference
+# Referência de Padrões Glob
 
-Visual Studio Code uses glob patterns in many components. Examples include setting file and folder includes/excludes in features such as [Search](/docs/editing/codebasics.md#advanced-search-options), hiding files from the File Explorer or marking them readonly, and setting up programming language-specific file associations.
+O Visual Studio Code usa padrões glob em muitos componentes. Exemplos incluem definir inclusões/exclusões de arquivos e pastas em recursos como [Pesquisa](/docs/editing/codebasics.md#advanced-search-options), ocultar arquivos do Explorador de Arquivos ou marcá-los como somente leitura e configurar associações de arquivos específicas da linguagem de programação.
 
-## Glob pattern syntax
+## Sintaxe do padrão Glob
 
-VS Code supports the following glob syntax:
+O VS Code suporta a seguinte sintaxe glob:
 
-* `/` to separate path segments
-* `*` to match zero or more characters in a path segment
-* `?` to match on one character in a path segment
-* `**` to match any number of path segments, including none
-* `{}` to group conditions (for example `{**/*.html,**/*.txt}` matches all HTML and text files)
-* `[]` to **declare** a range of characters to match (`example.[0-9]` to match on `example.0`, `example.1`, …)
-* `[!...]` to negate a range of characters to match (`example.[!0-9]` to match on `example.a`, `example.b`, but not `example.0`)
+* `/` para separar segmentos de caminho
+* `*` para corresponder a zero ou mais caracteres em um segmento de caminho
+* `?` para corresponder a um caractere em um segmento de caminho
+* `**` para corresponder a qualquer número de segmentos de caminho, incluindo nenhum
+* `{}` para agrupar condições (por exemplo, `{**/*.html,**/*.txt}` corresponde a todos os arquivos HTML e de texto)
+* `[]` para **declarar** um intervalo de caracteres a serem correspondidos (`example.[0-9]` para corresponder a `example.0`, `example.1`, …)
+* `[!...]` para negar um intervalo de caracteres a serem correspondidos (`example.[!0-9]` para corresponder a `example.a`, `example.b`, mas não a `example.0`)
 
-**Note:** Paths are separated by `/` and not `\` even on Windows. But when applied, glob patterns will match paths with both slash and backslashes.
+**Observação:** Os caminhos são separados por `/` e não por `\`, mesmo no Windows. Mas, quando aplicados, os padrões glob corresponderão a caminhos com barras e contrabarras.
 
-## Special cases
+## Casos especiais
 
-Glob patterns in the Search view work differently than in settings such as `setting(files.exclude)` and `setting(search.exclude)`. In the settings, you must use `**/example` to match a folder named `example` in subfolder `folder1/example` in your workspace. In the Search view, the `**` prefix is assumed. The glob patterns in these settings are always evaluated relative to the path of the workspace folder.
+Os padrões glob na visualização de Pesquisa funcionam de forma diferente do que em configurações como `setting(files.exclude)` e `setting(search.exclude)`. Nas configurações, você deve usar `**/example` para corresponder a uma pasta chamada `example` na subpasta `folder1/example` em seu espaço de trabalho. Na visualização de Pesquisa, o prefixo `**` é assumido. Os padrões glob nessas configurações são sempre avaliados em relação ao caminho da pasta do espaço de trabalho.
 
-## Common questions
+## Perguntas comuns
 
-### Why do glob patterns not support feature X or Y?
+### Por que os padrões glob não oferecem suporte ao recurso X ou Y?
 
-We implemented our own [glob matching library](https://github.com/microsoft/vscode/blob/main/src/vs/base/common/glob.ts) with a goal to provide optimal performance for most typical patterns. If you expect a certain glob syntax to be supported, you can report an issue with your usecase.
+Implementamos nossa própria [biblioteca de correspondência de glob](https://github.com/microsoft/vscode/blob/main/src/vs/base/common/glob.ts) com o objetivo de fornecer desempenho ideal para a maioria dos padrões típicos. Se você espera que uma determinada sintaxe glob seja suportada, pode relatar um problema com seu caso de uso.
 
-### Why does my glob pattern not work?
+### Por que meu padrão glob não funciona?
 
-Make sure that on Windows you are using `/` to separate paths and not `\`. Glob patterns in VS Code require `/` for separating paths but they will both match on `/` and `\` in paths.
+Certifique-se de que, no Windows, você esteja usando `/` para separar caminhos e não `\`. Os padrões glob no VS Code exigem `/` para separar caminhos, mas ambos corresponderão a `/` e `\` em caminhos.
 
-If you're trying to literally match a special character like `[` or `]`, escape it by placing the special character inside square brackets (single-character range) to avoid it being interpreted in pattern matching. Backslashes do not escape them. For example, to match files under `src/routes/post/[id]/`, you would use the pattern `src/routes/post/[[]id[]]/**`.
+Se você estiver tentando corresponder literalmente a um caractere especial como `[` ou `]`, escape-o colocando o caractere especial entre colchetes (intervalo de caracteres únicos) para evitar que seja interpretado na correspondência de padrões. Barras invertidas não escapam delas. Por exemplo, para corresponder a arquivos em `src/routes/post/[id]/`, você usaria o padrão `src/routes/post/[[]id[]]/**`.
